@@ -1,0 +1,139 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>K64CNTT1_231230752_TranNgocDuc</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\images\12tpro.jpg" />
+    <None Include="wwwroot\images\13t.jpg" />
+    <None Include="wwwroot\images\13tpro.jpg" />
+    <None Include="wwwroot\images\a05s.jpg" />
+    <None Include="wwwroot\images\a15.jpg" />
+    <None Include="wwwroot\images\a17k.jpg" />
+    <None Include="wwwroot\images\a18.jpg" />
+    <None Include="wwwroot\images\a25.jpg" />
+    <None Include="wwwroot\images\a35.jpg" />
+    <None Include="wwwroot\images\a38.jpg" />
+    <None Include="wwwroot\images\a55.jpg" />
+    <None Include="wwwroot\images\a57.jpg" />
+    <None Include="wwwroot\images\a58.jpg" />
+    <None Include="wwwroot\images\a78.jpg" />
+    <None Include="wwwroot\images\a79.jpg" />
+    <None Include="wwwroot\images\a98.jpg" />
+    <None Include="wwwroot\images\c30s.jpg" />
+    <None Include="wwwroot\images\c33.jpg" />
+    <None Include="wwwroot\images\c35.jpg" />
+    <None Include="wwwroot\images\c51.jpg" />
+    <None Include="wwwroot\images\c53.jpg" />
+    <None Include="wwwroot\images\c55.jpg" />
+    <None Include="wwwroot\images\c67.jpg" />
+    <None Include="wwwroot\images\findn3.jpg" />
+    <None Include="wwwroot\images\findn3flip.jpg" />
+    <None Include="wwwroot\images\gt2pro.jpg" />
+    <None Include="wwwroot\images\gtneo3.jpg" />
+    <None Include="wwwroot\images\ip11.jpg" />
+    <None Include="wwwroot\images\ip12.jpg" />
+    <None Include="wwwroot\images\ip13.jpg" />
+    <None Include="wwwroot\images\ip13mini.jpg" />
+    <None Include="wwwroot\images\ip14.jpg" />
+    <None Include="wwwroot\images\ip14plus.jpg" />
+    <None Include="wwwroot\images\ip14pm.jpg" />
+    <None Include="wwwroot\images\ip14pro.jpg" />
+    <None Include="wwwroot\images\ip15.jpg" />
+    <None Include="wwwroot\images\ip15plus.jpg" />
+    <None Include="wwwroot\images\ip15pm-bl.jpg" />
+    <None Include="wwwroot\images\ip15pm-wh.jpg" />
+    <None Include="wwwroot\images\ip15pm.jpg" />
+    <None Include="wwwroot\images\ip15pro.jpg" />
+    <None Include="wwwroot\images\ipse.jpg" />
+    <None Include="wwwroot\images\logo-realme.png" />
+    <None Include="wwwroot\images\logo-xiaomi.png" />
+    <None Include="wwwroot\images\m34.jpg" />
+    <None Include="wwwroot\images\m54.jpg" />
+    <None Include="wwwroot\images\mate50.jpg" />
+    <None Include="wwwroot\images\mate60.jpg" />
+    <None Include="wwwroot\images\matexs2.jpg" />
+    <None Include="wwwroot\images\mi12.jpg" />
+    <None Include="wwwroot\images\mi14.jpg" />
+    <None Include="wwwroot\images\mi14u.jpg" />
+    <None Include="wwwroot\images\note50.jpg" />
+    <None Include="wwwroot\images\nova10.jpg" />
+    <None Include="wwwroot\images\nova10se.jpg" />
+    <None Include="wwwroot\images\nova11.jpg" />
+    <None Include="wwwroot\images\nova11i.jpg" />
+    <None Include="wwwroot\images\nova9.jpg" />
+    <None Include="wwwroot\images\p50pocket.jpg" />
+    <None Include="wwwroot\images\p50pro.jpg" />
+    <None Include="wwwroot\images\p60pro.jpg" />
+    <None Include="wwwroot\images\pococ65.jpg" />
+    <None Include="wwwroot\images\pocom6.jpg" />
+    <None Include="wwwroot\images\pocox6.jpg" />
+    <None Include="wwwroot\images\pura70.jpg" />
+    <None Include="wwwroot\images\reno10.jpg" />
+    <None Include="wwwroot\images\reno11f.jpg" />
+    <None Include="wwwroot\images\reno11pro.jpg" />
+    <None Include="wwwroot\images\reno8t.jpg" />
+    <None Include="wwwroot\images\reno8t4g.jpg" />
+    <None Include="wwwroot\images\rm10.jpg" />
+    <None Include="wwwroot\images\rm11.jpg" />
+    <None Include="wwwroot\images\rm11p.jpg" />
+    <None Include="wwwroot\images\rm11pp.jpg" />
+    <None Include="wwwroot\images\rm12p.jpg" />
+    <None Include="wwwroot\images\rm13.jpg" />
+    <None Include="wwwroot\images\rm13c.jpg" />
+    <None Include="wwwroot\images\rm13p.jpg" />
+    <None Include="wwwroot\images\rm13pp.jpg" />
+    <None Include="wwwroot\images\rm9pp.jpg" />
+    <None Include="wwwroot\images\rma3.jpg" />
+    <None Include="wwwroot\images\s23fe.jpg" />
+    <None Include="wwwroot\images\s23plus.jpg" />
+    <None Include="wwwroot\images\s23ultra.jpg" />
+    <None Include="wwwroot\images\s24.jpg" />
+    <None Include="wwwroot\images\s24plus.jpg" />
+    <None Include="wwwroot\images\s24ultra.jpg" />
+    <None Include="wwwroot\images\t1x.jpg" />
+    <None Include="wwwroot\images\v27e.jpg" />
+    <None Include="wwwroot\images\v29.jpg" />
+    <None Include="wwwroot\images\v29e.jpg" />
+    <None Include="wwwroot\images\v30.jpg" />
+    <None Include="wwwroot\images\x100pro.jpg" />
+    <None Include="wwwroot\images\x80p.jpg" />
+    <None Include="wwwroot\images\y02t.jpg" />
+    <None Include="wwwroot\images\y03.jpg" />
+    <None Include="wwwroot\images\y100.jpg" />
+    <None Include="wwwroot\images\y16.jpg" />
+    <None Include="wwwroot\images\y17s.jpg" />
+    <None Include="wwwroot\images\y22s.jpg" />
+    <None Include="wwwroot\images\y35.jpg" />
+    <None Include="wwwroot\images\y36.jpg" />
+    <None Include="wwwroot\images\y61.jpg" />
+    <None Include="wwwroot\images\y71.jpg" />
+    <None Include="wwwroot\images\y91.jpg" />
+    <None Include="wwwroot\images\zfold5.jpg" />
+    <None Include="wwwroot\LayoutAdmin\.DS_Store" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.9">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Areas\Admin\Data\" />
+    <Folder Include="Areas\Admin\Models\" />
+  </ItemGroup>
+
+</Project>

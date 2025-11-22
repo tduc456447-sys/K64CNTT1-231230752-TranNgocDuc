@@ -1,0 +1,213 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <title>@ViewData["Title"] - Thế giới điện thoại</title>
+    <link rel="shortcut icon" href="~/../DienThoaiLayout/../DienThoaiLayout/img/favicon.ico" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="~/../DienThoaiLayout/js/owlcarousel/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/../DienThoaiLayout/js/owlcarousel/owl.theme.default.min.css">
+
+    <script src="~/../DienThoaiLayout/js/Jquery/Jquery.min.js"></script>
+    <script src="~/../DienThoaiLayout/js/owlcarousel/owl.carousel.min.js"></script>
+
+    <link rel="stylesheet" href="~/../DienThoaiLayout/css/style.css">
+    <link rel="stylesheet" href="~/../DienThoaiLayout/css/topnav.css">
+    <link rel="stylesheet" href="~/../DienThoaiLayout/css/header.css">
+    <link rel="stylesheet" href="~/../DienThoaiLayout/css/banner.css">
+    <link rel="stylesheet" href="~/../DienThoaiLayout/css/taikhoan.css">
+    <link rel="stylesheet" href="~/../DienThoaiLayout/css/trangchu.css">
+    <link rel="stylesheet" href="~/../DienThoaiLayout/css/home_products.css">
+    <link rel="stylesheet" href="~/../DienThoaiLayout/css/pagination_phantrang.css">
+    <link rel="stylesheet" href="~/../DienThoaiLayout/css/footer.css">
+</head>
+
+<body>
+    <div class="top-nav group">
+        <section>
+            <div class="social-top-nav">
+                <a class="fa fa-facebook"></a>
+                <a class="fa fa-twitter"></a>
+                <a class="fa fa-google"></a>
+                <a class="fa fa-youtube"></a>
+            </div>
+            <ul class="top-nav-quicklink flexContain">
+                <li><a asp-controller="Home" asp-action="Index"><i class="fa fa-home"></i> Trang chủ</a></li>
+                <li><a href=""><i class="fa fa-newspaper-o"></i> Tin tức</a></li>
+                <li><a href=""><i class="fa fa-handshake-o"></i> Tuyển dụng</a></li>
+                <li><a href=""><i class="fa fa-info-circle"></i> Giới thiệu</a></li>
+                <li><a href=""><i class="fa fa-wrench"></i> Bảo hành</a></li>
+                <li><a href=""><i class="fa fa-phone"></i> Liên hệ</a></li>
+            </ul>
+        </section>
+    </div>
+
+    <div class="header group">
+        <div class="smallmenu" id="openmenu" onclick="smallmenu(1)">≡</div>
+        <div style="display: none;" class="smallmenu" id="closemenu" onclick="smallmenu(0)">×</div>
+        <div class="logo">
+            <a asp-controller="Home" asp-action="Index">
+                <img src="~/../DienThoaiLayout/img/logo.jpg" alt="Trang chủ Smartphone Store" title="Trang chủ Smartphone Store">
+            </a>
+        </div>
+        <div class="content">
+            <div class="search-header">
+                <form class="input-search" method="get" action="">
+                    <div class="autocomplete">
+                        <input id="search-box" name="search" autocomplete="off" type="text" placeholder="Nhập từ khóa tìm kiếm...">
+                        <button type="submit">
+                            <i class="fa fa-search"></i>
+                            Tìm kiếm
+                        </button>
+                    </div>
+                </form>
+                <div class="tags">
+                    <strong>Từ khóa: </strong>
+                    <a href="?search=Samsung">Samsung</a>
+                    <a href="?search=iPhone">iPhone</a>
+                    <a href="?search=Huawei">Huawei</a>
+                    <a href="?search=Oppo">Oppo</a>
+                    <a href="?search=Mobi">Mobi</a>
+                </div>
+            </div>
+            <div class="tools-member">
+                <div class="member">
+                    @{
+                        var userName = HttpContextAccessor.HttpContext.Session.GetString("FullName");
+                    }
+
+                    @if (userName != null)
+                    {
+                        <a href="#">
+                            <i class="fa fa-user"></i>
+                            Xin chào, @userName
+                        </a>
+                        <div class="menuMember">
+                            <a href="#">Thông tin cá nhân</a>
+                            <a asp-controller="Access" asp-action="Logout">Đăng xuất</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <a asp-controller="Access" asp-action="Login">
+                            <i class="fa fa-user"></i>
+                            Đăng nhập
+                        </a>
+                    }
+                </div>
+                @await Component.InvokeAsync("Cart")
+            </div>
+        </div>
+    </div>
+
+    <section>
+        @if (ViewData["Title"]?.ToString() == "Trang chủ" || ViewData["Title"]?.ToString() == "Home Page")
+        {
+            <div class="banner">
+                <div class="owl-carousel owl-theme">
+                    <div class="item"><a href="#"><img src="~/../DienThoaiLayout/img/banners/banner0.gif"></a></div>
+                    <div class="item"><a href="#"><img src="~/../DienThoaiLayout/img/banners/banner1.png"></a></div>
+                    <div class="item"><a href="#"><img src="~/../DienThoaiLayout/img/banners/banner2.png"></a></div>
+                    <div class="item"><a href="#"><img src="~/../DienThoaiLayout/img/banners/banner3.png"></a></div>
+                    <div class="item"><a href="#"><img src="~/../DienThoaiLayout/img/banners/banner4.png"></a></div>
+                    <div class="item"><a href="#"><img src="~/../DienThoaiLayout/img/banners/banner5.png"></a></div>
+                    <div class="item"><a href="#"><img src="~/../DienThoaiLayout/img/banners/banner6.png"></a></div>
+                    <div class="item"><a href="#"><img src="~/../DienThoaiLayout/img/banners/banner7.png"></a></div>
+                    <div class="item"><a href="#"><img src="~/../DienThoaiLayout/img/banners/banner8.png"></a></div> 
+                    <div class="item"><a href="#"><img src="~/../DienThoaiLayout/img/banners/banner9.png"></a></div>
+                </div>
+            </div>
+
+            <img src="~/../DienThoaiLayout/img/banners/blackFriday.gif" alt="" style="width: 100%;">
+            <br>
+
+            @await Component.InvokeAsync("BrandMenu")
+        }
+
+        <div id="main-content-body">
+            @RenderBody()
+        </div>
+
+    </section>
+
+    <div class="footer">
+        <div class="plc">
+            <section>
+                <ul class="flexContain">
+                    <li><i class="fa fa-truck"></i><p>Giao hàng hỏa tốc trong 1 giờ</p></li>
+                    <li><i class="fa fa-shield"></i><p>Thanh toán linh hoạt: tiền mặt, visa / master, trả góp</p></li>
+                    <li><i class="fa fa-check-circle"></i><p>Trải nghiệm sản phẩm tại nhà</p></li>
+                    <li><i class="fa fa-cogs"></i><p>Lỗi đổi tại nhà trong 1 ngày</p></li>
+                    <li><i class="fa fa-comments"></i><p>Hỗ trợ suốt thời gian sử dụng. Hotline: <a href="tel:12345678" style="color: #288ad6;">12345678</a></p></li>
+                </ul>
+            </section>
+        </div>
+        <div class="main-footer">
+            <div class="container">
+                <div class="col">
+                    <h3>Giới thiệu</h3>
+                    <a href="">Về chúng tôi</a><br>
+                    <a href="">Tuyển dụng</a><br>
+                    <a href="">Gửi góp ý, khiếu nại</a><br>
+                    <a href="">Tìm siêu thị</a>
+                </div>
+                <div class="col">
+                    <h3>Hỗ trợ</h3>
+                    <a href="">Gọi mua: 12345678 (8:00 - 22:00)</a><br>
+                    <a href="">Kỹ thuật: 12345678 (8:00 - 22:00)</a><br>
+                    <a href="">Bảo hành: 12345678 (8:00 - 22:00)</a>
+                </div>
+                <div class="col">
+                    <h3>Chính sách</h3>
+                    <a href="">Bảo hành</a><br>
+                    <a href="">Thanh toán</a><br>
+                    <a href="">Đổi trả</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <i class="fa fa-arrow-up" id="goto-top-page" onclick="gotoTop()"></i>
+
+    <script>
+        $(document).ready(function() {
+            var owl = $('.owl-carousel');
+            owl.owlCarousel({
+                items: 1.5,
+                margin: 100,
+                center: true,
+                loop: true,
+                smartSpeed: 450,
+                autoplay: true,
+                autoplayTimeout: 3500
+            });
+        });
+
+        function gotoTop() {
+            if (window.jQuery) {
+                jQuery('html,body').animate({
+                    scrollTop: 0
+                }, 100);
+            } else {
+                document.getElementsByClassName('top-nav')[0].scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                document.body.scrollTop = 0;
+                document.documentElement.scrollTop = 0;
+            }
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

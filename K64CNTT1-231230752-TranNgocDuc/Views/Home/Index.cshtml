@@ -1,0 +1,85 @@
+﻿@model IEnumerable<K64CNTT1_231230752_TranNgocDuc.Models.SanPham>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+    Layout = "~/Views/Shared/_MyLayout.cshtml";
+}
+
+<section>
+    <div class="contain-products" style="display:block">
+
+        <div class="filterName" style="margin: 20px 0;">
+            <h3 style="text-align: center; font-weight: bold; text-transform: uppercase;">Danh sách điện thoại</h3>
+        </div>
+
+        <ul id="products" class="homeproduct group flexContain">
+            @foreach (var item in Model)
+            {
+                <li class="sanPham">
+                    <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id">
+
+                        <img src="../images/@item.HinhAnh" alt="@item.TenSp">
+
+                        <h3>@item.TenSp</h3>
+
+                        <div class="price">
+                            <strong>@item.GiaBan.ToString("#,##0")₫</strong>
+                            @if (item.GiaGoc > item.GiaBan)
+                            {
+                                <span>@item.GiaGoc.ToString("#,##0")₫</span>
+                            }
+                        </div>
+
+                        @if (item.GiaGoc > item.GiaBan)
+                        {
+                            <label class="giamgia">
+                                <i class="fa fa-bolt"></i> Giảm @((item.GiaGoc - item.GiaBan).ToString("#,##0"))₫
+                            </label>
+                        }
+                        else
+                        {
+                            <label class="moiramat">
+                                Mới ra mắt
+                            </label>
+                        }
+
+                        <div class="tooltip">
+                            <a asp-controller="Cart" asp-action="AddToCart" asp-route-sanPhamId="@item.Id" class="themvaogio">
+                                <i class="fa fa-plus"></i>
+                                <span class="tooltiptext" style="font-size: 15px;">Thêm vào giỏ</span>
+                            </a>
+                        </div>
+                    </a>
+                </li>
+            }
+        </ul>
+        <ul id="products" class="homeproduct group flexContain">
+        </ul>
+
+        <div class="pagination" style="text-align: center; margin-top: 20px;">
+            @if (ViewBag.TotalPages > 1)
+            {
+                if (ViewBag.CurrentPage > 1)
+                {
+                    <a href="?page=@(ViewBag.CurrentPage - 1)">&laquo; Trước</a>
+                }
+                for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    if (i == ViewBag.CurrentPage)
+                    {
+                        <a class="active" href="?page=@i">@i</a>
+                    }
+                    else
+                    {
+                        <a href="?page=@i">@i</a>
+                    }
+                }
+                if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <a href="?page=@(ViewBag.CurrentPage + 1)">Sau &raquo;</a>
+                }
+            }
+        </div>
+        <div class="pagination"></div>
+    </div>
+</section>

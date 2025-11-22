@@ -1,0 +1,141 @@
+﻿@model IEnumerable<K64CNTT1_231230752_TranNgocDuc.Models.SanPham>
+
+@{
+    ViewData["Title"] = "Danh mục sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary font-weight-bold">DANH SÁCH SẢN PHẨM</h2>
+        <p>
+            <a href="/admin/ThemSanPham" class="btn" style="background-color: #288ad6; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px;">
+                <i class="fa fa-plus"></i> Thêm sản phẩm mới
+            </a>
+        </p>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle" width="100%" cellspacing="0">
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th width="10%">Hình ảnh</th>
+                            <th width="20%">Tên sản phẩm</th>
+                            <th width="10%">Hãng</th>
+                            <th width="15%">Giá bán</th>
+                            <th width="15%">Giá gốc</th>
+                            <th width="10%">Tồn kho</th>
+                            <th width="20%">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="text-center">
+                                        <img src="~/images/@item.HinhAnh" style="width: 60px; height: 60px; object-fit: contain; border: 1px solid #ddd; border-radius: 5px;" alt="@item.TenSp" />
+                                    </td>
+                                    <td class="fw-bold text-primary">
+                                        @Html.DisplayFor(modelItem => item.TenSp)
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-info text-dark">@item.HangSanXuat?.TenHang</span>
+                                    </td>
+                                    <td class="text-end text-danger fw-bold">
+                                        @item.GiaBan.ToString("#,##0") đ
+                                    </td>
+                                    <td class="text-end text-muted text-decoration-line-through">
+                                        @item.GiaGoc.ToString("#,##0") đ
+                                    </td>
+                                    <td class="text-center">
+                                        @if (item.SoLuongTon > 0)
+                                        {
+                                            <span>@item.SoLuongTon</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Hết hàng</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+                                            <a href="/admin/SuaSanPham?id=@item.Id" class="btn btn-sm btn-warning text-white" title="Sửa">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
+
+                                            <a href="/admin/ChiTietSanPham?id=@item.Id" class="btn btn-sm btn-info text-white" title="Chi tiết">
+                                                <i class="fa fa-eye"></i>
+                                            </a>
+
+                                            <a href="/admin/XoaSanPham?id=@item.Id" class="btn btn-sm btn-danger" title="Xóa">
+                                                <i class="fa fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">
+                                    Chưa có sản phẩm nào.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+                @if (ViewBag.TotalPages > 1)
+                {
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination">
+
+                            @if (ViewBag.CurrentPage > 1)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" asp-action="DanhMucSanPham" asp-route-page="@(ViewBag.CurrentPage - 1)">Trước</a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="page-item disabled"><span class="page-link">Trước</span></li>
+                            }
+
+                            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                            {
+                                if (i == ViewBag.CurrentPage)
+                                {
+                                    <li class="page-item active"><span class="page-link">@i</span></li>
+                                }
+                                else
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link" asp-action="DanhMucSanPham" asp-route-page="@i">@i</a>
+                                    </li>
+                                }
+                            }
+
+                            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" asp-action="DanhMucSanPham" asp-route-page="@(ViewBag.CurrentPage + 1)">Sau</a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="page-item disabled"><span class="page-link">Sau</span></li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            </div>
+        </div>
+    </div>
+</div>

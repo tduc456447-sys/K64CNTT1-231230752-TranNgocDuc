@@ -1,0 +1,10 @@
+﻿@model IEnumerable<K64CNTT1_231230752_TranNgocDuc.Models.HangSanXuat>
+
+<div class="companyMenu group flexContain">
+    @foreach (var item in Model)
+    {
+        <a href="@Url.Action("Index", "Home", new { company = item.TenHang })">
+            <img src="~/images/@item.HinhAnh" alt="@item.TenHang" title="@item.TenHang">
+        </a>
+    }
+</div>

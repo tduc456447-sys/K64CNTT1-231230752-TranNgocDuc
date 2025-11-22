@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="~/LayoutAdmin/assets/vendors/mdi/css/materialdesignicons.min.css" />
+    <link rel="stylesheet" href="~/LayoutAdmin/assets/vendors/css/vendor.bundle.base.css" />
+    <link rel="stylesheet" href="~/LayoutAdmin/assets/css/style.css" />
+    <link rel="shortcut icon" href="~/LayoutAdmin/assets/images/favicon.ico" />
+</head>
+
+<body>
+    <div class="container-scroller">
+
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo" href="/Admin"><h3>ADMIN</h3></a>
+                <a class="navbar-brand brand-logo-mini" href="/Admin"><h4>A</h4></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <div class="dropdown-menu dropdown-menu-right">
+                            <a class="dropdown-item"><i class="mdi mdi-logout"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+
+                    <li class="nav-item nav-category">Quản lý</li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Admin/DanhMucSanPham">
+                            <i class="mdi mdi-format-list-bulleted menu-icon"></i>
+                            <span class="menu-title">Danh mục sản phẩm</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    @RenderBody()
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted">© 2025 Admin Panel</span>
+                    </div>
+                </footer>
+            </div>
+
+        </div>
+    </div>
+    <script src="~/LayoutAdmin/assets/vendors/js/vendor.bundle.base.js"></script>
+    <script src="~/LayoutAdmin/assets/vendors/chart.js/Chart.min.js"></script>
+    <script src="~/LayoutAdmin/assets/js/jquery.cookie.js"></script>
+    <script src="~/LayoutAdmin/assets/js/off-canvas.js"></script>
+    <script src="~/LayoutAdmin/assets/js/hoverable-collapse.js"></script>
+    <script src="~/LayoutAdmin/assets/js/misc.js"></script>
+    <script src="~/LayoutAdmin/assets/js/dashboard.js"></script>
+    <script src="~/LayoutAdmin/assets/js/todolist.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

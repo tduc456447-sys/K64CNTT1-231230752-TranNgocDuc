@@ -1,0 +1,190 @@
+﻿@model K64CNTT1_231230752_TranNgocDuc.Models.SanPham
+
+@{
+    ViewData["Title"] = Model.TenSp;
+    Layout = "~/Views/Shared/_MyLayout.cshtml";
+}
+
+<style>
+    .detail-main {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 20px 0;
+        gap: 30px;
+        background: #fff;
+    }
+
+    .col-img {
+        flex: 0 0 40%;
+        text-align: center;
+        border-right: 1px solid #eee;
+    }
+
+    .main-img {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        object-fit: contain;
+        padding: 10px;
+    }
+
+   
+    .col-info {
+        flex: 1;
+    }
+
+    .product-title {
+        font-size: 24px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .price-current {
+        font-size: 28px;
+        color: #d0021b;
+        font-weight: bold;
+    }
+
+    .promo-box {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin-top: 15px;
+        padding: 10px;
+    }
+
+    .promo-header {
+        font-weight: bold;
+        text-transform: uppercase;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+    }
+
+    .promo-item {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+        .promo-item i {
+            color: #4caf50;
+            margin-right: 5px;
+        }
+
+
+    .btn-buy-now {
+        display: block;
+        width: 100%;
+        background: #fb6e2e;
+        background: linear-gradient(to bottom, #fa9915, #f36e1e);
+        color: white;
+        text-align: center;
+        padding: 15px;
+        border: none;
+        border-radius: 5px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+        .btn-buy-now strong {
+            font-size: 18px;
+            display: block;
+        }
+
+        .btn-buy-now span {
+            font-size: 13px;
+        }
+
+    
+    .col-specs {
+        flex: 0 0 25%;
+        font-size: 14px;
+        background-color: #f8f9fa;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .specs-header {
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .specs-list li {
+        display: flex;
+        padding: 8px 0;
+        border-bottom: 1px solid #e0e0e0;
+        list-style: none;
+    }
+
+    .specs-list span:first-child {
+        color: #666;
+        width: 100px;
+        flex-shrink: 0;
+    }
+</style>
+
+<div class="container">
+    <div style="padding: 10px 0; font-size: 14px; color: #666;">
+        <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+        <i class="fa fa-angle-right"></i>
+        <span>@Model.TenSp</span>
+    </div>
+
+    <div class="detail-main">
+        <div class="col-img">
+            <img src="~/images/@Model.HinhAnh" class="main-img" alt="@Model.TenSp">
+        </div>
+
+        <div class="col-info">
+            <h1 class="product-title">@Model.TenSp</h1>
+
+            <div class="price-section">
+                <span class="price-current">@Model.GiaBan.ToString("#,##0")₫</span>
+                @if (Model.GiaGoc > Model.GiaBan)
+                {
+                    <span style="text-decoration: line-through; color: #999; margin-left: 10px;">
+                        @Model.GiaGoc.ToString("#,##0")₫
+                    </span>
+                }
+            </div>
+
+            <div class="promo-box">
+                <div class="promo-header">KHUYẾN MÃI</div>
+                <div class="promo-item">
+                    <i class="fa fa-check-circle"></i> Cơ hội trúng <strong>61 xe Wave Alpha</strong> khi trả góp Home Credit
+                </div>
+                <div class="promo-item">
+                    <i class="fa fa-check-circle"></i> Giảm thêm 5% khi mua kèm phụ kiện
+                </div>
+            </div>
+
+            <div style="margin-top: 15px; font-size: 14px;">
+                <p><i class="fa fa-box"></i> Trong hộp có: Sạc, Tai nghe, Sách hướng dẫn, Cây lấy sim, Ốp lưng</p>
+                <p><i class="fa fa-medal"></i> Bảo hành chính hãng 12 tháng.</p>
+                <p><i class="fa fa-undo"></i> 1 đổi 1 trong 1 tháng nếu lỗi, đổi sản phẩm tại nhà trong 1 ngày.</p>
+            </div>
+
+            <a asp-controller="Cart" asp-action="AddToCart" asp-route-sanPhamId="@Model.Id" class="btn-buy-now" style="text-decoration: none;">
+                <strong><i class="fa fa-shopping-cart"></i> THÊM VÀO GIỎ HÀNG</strong>
+                <span>Giao trong 1 giờ hoặc nhận tại cửa hàng</span>
+            </a>
+        </div>
+
+        <div class="col-specs">
+            <div class="specs-header">Thông số kỹ thuật</div>
+            <ul class="specs-list" style="padding: 0; margin: 0;">
+                <li><span>Màn hình:</span> <span>@Model.ManHinh</span></li>
+                <li><span>Hệ điều hành:</span> <span>@Model.Hdh</span></li>
+                <li><span>Camera sau:</span> <span>@Model.CameraSau</span></li>
+                <li><span>Camera trước:</span> <span>@Model.CameraTruoc</span></li>
+                <li><span>CPU:</span> <span>@Model.Cpu</span></li>
+                <li><span>RAM:</span> <span>@Model.Ram</span></li>
+                <li><span>Bộ nhớ trong:</span> <span>128 GB</span></li>
+                <li><span>Dung lượng pin:</span> <span>@Model.DungLuongPin</span></li>
+            </ul>
+        </div>
+
+    </div>
+</div>

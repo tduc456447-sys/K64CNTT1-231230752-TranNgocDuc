@@ -1,0 +1,46 @@
+﻿@model K64CNTT1_231230752_TranNgocDuc.Models.SanPham
+
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Xóa sản phẩm</h1>
+
+<h3 class="text-danger">Bạn có chắc chắn muốn xóa sản phẩm này không?</h3>
+<div>
+    <h4>@Model.TenSp</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Hình ảnh
+        </dt>
+        <dd class="col-sm-10">
+            <img src="~/images/@Model.HinhAnh" style="max-width: 150px;" />
+        </dd>
+        <dt class="col-sm-2">
+            Hãng
+        </dt>
+        <dd class="col-sm-10">
+            @Model.HangSanXuat?.TenHang
+        </dd>
+        <dt class="col-sm-2">
+            Giá bán
+        </dt>
+        <dd class="col-sm-10 text-danger fw-bold">
+            @Model.GiaBan.ToString("#,##0") đ
+        </dd>
+        <dt class="col-sm-2">
+            Tồn kho
+        </dt>
+        <dd class="col-sm-10">
+            @Model.SoLuongTon
+        </dd>
+    </dl>
+
+    <form asp-action="XoaSanPham" method="post">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Xác nhận Xóa" class="btn btn-danger" />
+        <a asp-action="DanhMucSanPham" class="btn btn-secondary">Quay lại</a>
+    </form>
+</div>
