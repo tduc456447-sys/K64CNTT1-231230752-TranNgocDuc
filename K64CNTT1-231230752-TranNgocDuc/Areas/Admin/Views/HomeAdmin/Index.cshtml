@@ -1,5 +1,125 @@
 ﻿@{
-    ViewData["title"] = "index";
+    ViewData["Title"] = "Dashboard Quản Trị";
     Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
 }
-<h1>Xin Chào</h1>
+
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-md-3 stretch-card grid-margin">
+            <div class="card bg-gradient-danger text-white border-0 shadow-sm">
+                <div class="card-body">
+                    <h4 class="font-weight-normal mb-3">Tổng Doanh Thu</h4>
+                    <h2 class="mb-0">@ViewBag.TongDoanhThu.ToString("N0")đ</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 stretch-card grid-margin">
+            <div class="card bg-gradient-info text-white border-0 shadow-sm">
+                <div class="card-body">
+                    <h4 class="font-weight-normal mb-3">Đơn Hàng</h4>
+                    <h2 class="mb-0">@ViewBag.SoDonHang</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 stretch-card grid-margin">
+            <div class="card bg-gradient-success text-white border-0 shadow-sm">
+                <div class="card-body">
+                    <h4 class="font-weight-normal mb-3">Sản Phẩm</h4>
+                    <h2 class="mb-0">@ViewBag.SoSanPham</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 stretch-card grid-margin">
+            <div class="card bg-gradient-primary text-white border-0 shadow-sm">
+                <div class="card-body">
+                    <h4 class="font-weight-normal mb-3">Khách Hàng</h4>
+                    <h2 class="mb-0">@ViewBag.SoKhachHang</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card shadow border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="card-title fw-bold text-dark">Biểu đồ Doanh số</h4>
+                        <div class="btn-group shadow-sm">
+                            <a asp-action="ExportExcel" class="btn btn-sm btn-success text-white"><i class="mdi mdi-file-excel"></i> Xuất Excel</a>
+                            <a href="@Url.Action("Index", new { type = "day" })" class="btn btn-sm @(ViewBag.SelectedType == "day" ? "btn-primary" : "btn-light border")">7 Ngày</a>
+                            <a href="@Url.Action("Index", new { type = "month" })" class="btn btn-sm @(ViewBag.SelectedType == "month" ? "btn-primary" : "btn-light border")">12 Tháng</a>
+                        </div>
+                    </div>
+                    <div style="height: 300px; position: relative;">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow border-0">
+                <div class="card-body">
+                    <h4 class="card-title fw-bold">Top 5 Sản Phẩm Bán Chạy</h4>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Ảnh</th>
+                                    <th>Tên máy</th>
+                                    <th class="text-center">Đã bán</th>
+                                    <th class="text-end">Doanh thu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var p in ViewBag.TopProducts)
+                                {
+                                    <tr>
+                                        <td><img src="~/images/@p.HinhAnh" width="40" class="rounded shadow-sm"></td>
+                                        <td class="fw-bold">@p.TenSp</td>
+                                        <td class="text-center"><span class="badge bg-info">@p.SoLuong</span></td>
+                                        <td class="text-end text-danger fw-bold">@p.DoanhThu.ToString("N0")đ</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var ctx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(ViewBag.ChartLabels)),
+                    datasets: [{
+                        label: 'Doanh thu (VNĐ)',
+                        data: @Html.Raw(Json.Serialize(ViewBag.ChartValues)),
+                        backgroundColor: '#b66dff',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { callback: function(value) { return (value/1000000).toFixed(1) + ' Tr'; } }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,87 @@
+﻿@model K64CNTT1_231230752_TranNgocDuc.Models.NguoiDung
+@{
+    ViewData["Title"] = "Trang cá nhân Smember";
+    Layout = "~/Views/Shared/_MyLayout.cshtml";
+}
+
+<style>
+    .sm-bg { background-color: #f4f4f4; min-height: 80vh; padding: 30px 0; }
+    .sm-sidebar { background: #fff; border-radius: 15px; padding: 20px; height: fit-content; }
+    .sm-content { background: transparent; }
+    .sm-menu-item { display: flex; align-items: center; padding: 12px 15px; color: #444; text-decoration: none; border-radius: 10px; margin-bottom: 5px; transition: 0.3s; }
+    .sm-menu-item i { width: 30px; font-size: 18px; color: #666; }
+    .sm-menu-item:hover, .sm-menu-item.active { background: #fee2e2; color: #d70018; font-weight: bold; }
+    .sm-menu-item:hover i, .sm-menu-item.active i { color: #d70018; }
+    .stat-box { background: #fff; border-radius: 15px; padding: 20px; border-bottom: 4px solid #d70018; }
+    .info-box { background: #fff; border-radius: 15px; padding: 25px; margin-top: 20px; }
+    .avatar-circle { width: 70px; height: 70px; background: #d70018; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: bold; margin: 0 auto 10px; }
+</style>
+
+<div class="sm-bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="sm-sidebar shadow-sm">
+                    <div class="text-center mb-4">
+                        <div class="avatar-circle">@Model.TaiKhoan.Substring(0, 1).ToUpper()</div>
+                        <h6 class="fw-bold mb-0">@Model.TaiKhoan</h6>
+                        <span class="badge bg-danger mt-1" style="font-size: 10px;">Smember</span>
+                    </div>
+                    <nav>
+                        <a asp-action="Index" class="sm-menu-item active"><i class="fa fa-home"></i> Tổng quan</a>
+                        <a asp-action="Orders" class="sm-menu-item"><i class="fa fa-history"></i> Lịch sử mua hàng</a>
+                        <a asp-action="Warranty" class="sm-menu-item"><i class="fa fa-wrench"></i> Tra cứu bảo hành</a>
+                        <a href="#" class="sm-menu-item"><i class="fa fa-user-circle"></i> Thông tin tài khoản</a>
+                        <hr>
+                        <a asp-controller="Access" asp-action="Logout" class="sm-menu-item text-muted"><i class="fa fa-sign-out"></i> Đăng xuất</a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="col-md-9 sm-content">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="stat-box shadow-sm d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-light p-3 text-danger"><i class="fa fa-shopping-cart fa-2x"></i></div>
+                            <div><h4 class="fw-bold mb-0">@ViewBag.OrderCount</h4><small class="text-muted">Đơn hàng đã mua</small></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="stat-box shadow-sm d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-light p-3 text-warning"><i class="fa fa-star fa-2x"></i></div>
+                            <div><h4 class="fw-bold mb-0">0đ</h4><small class="text-muted">Tích lũy</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box shadow-sm">
+                    <h5 class="fw-bold mb-4 border-bottom pb-2 text-uppercase">Thông tin cá nhân</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="small text-muted fw-bold">TÀI KHOẢN</label>
+                            <div class="fw-bold">@Model.TaiKhoan</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="small text-muted fw-bold">EMAIL</label>
+                            <div>@(Model.Email ?? "Chưa cập nhật")</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="small text-muted fw-bold">SỐ ĐIỆN THOẠI</label>
+                            <div>@Model.DienThoai</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="small text-muted fw-bold">ĐỊA CHỈ</label>
+                            <div>@(Model.DiaChi ?? "Chưa cập nhật")</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-danger btn-sm px-4 mt-3 rounded-pill fw-bold">Sửa thông tin</button>
+                </div>
+
+                <div class="info-box shadow-sm text-center py-5">
+                    <img src="https://cellphones.com.vn/smember/_nuxt/img/empty-order.602c380.png" style="width: 100px; opacity: 0.5;">
+                    <p class="text-muted small mt-3">Hiện tại chưa có đơn hàng nào gần đây.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

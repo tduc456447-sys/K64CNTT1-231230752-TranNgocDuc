@@ -1,0 +1,56 @@
+﻿@model K64CNTT1_231230752_TranNgocDuc.Models.FlashSale
+
+@if (Model != null && Model.FlashSaleSanPhams.Any())
+{
+    <div class="container mt-4">
+        <div style="background:#d70018; border:3px solid #f9da9b; border-radius:15px; overflow:hidden;">
+            <div class="d-flex align-items-center justify-content-between p-2 px-3">
+                <div class="d-flex align-items-center">
+                    <div style="background:#fff; color:#d70018; padding:2px 12px; border-radius:6px; font-weight:900; font-style:italic;">FLASHSALE</div>
+                    <div id="fs-timer" class="ms-3 text-white fw-bold">
+                        <span id="h" style="background:#333; padding:2px 5px; border-radius:3px;">00</span> :
+                        <span id="m" style="background:#333; padding:2px 5px; border-radius:3px;">00</span> :
+                        <span id="s" style="background:#333; padding:2px 5px; border-radius:3px;">00</span>
+                    </div>
+                </div>
+                <a asp-controller="Home" asp-action="Index" asp-route-filter="flashsale" class="text-white text-decoration-none small fw-bold">Xem tất cả ></a>
+            </div>
+
+            <div class="p-3 bg-white" style="margin:0 5px 5px 5px; border-radius:0 0 10px 10px;">
+                <div class="owl-carousel owl-theme flashsale-slider">
+                    @foreach (var item in Model.FlashSaleSanPhams)
+                    {
+                        var percent = item.SanPham.GiaBan > 0 ? Math.Round((double)(100 - (item.GiaGiam / item.SanPham.GiaBan * 100))) : 0;
+                        <div class="item">
+                            <div class="card border shadow-sm h-100" style="border-radius:10px; position:relative;">
+                                <a asp-action="Details" asp-route-id="@item.SanPhamId" class="text-decoration-none">
+                                    <div class="text-center p-2" style="position:relative;">
+                                        <img src="~/images/@item.SanPham.HinhAnh" style="height:130px; object-fit:contain;">
+                                        @if (percent > 0)
+                                        {
+                                            <div style="position:absolute; top:0; left:0; background:#ffef00; color:#d70018; font-size:11px; font-weight:bold; padding:2px 8px; border-radius:10px 0 10px 0;">-@percent%</div>
+                                        }
+                                    </div>
+                                    <div class="p-2 text-center">
+                                        <h6 class="text-dark text-truncate small">@item.SanPham.TenSp</h6>
+                                        <div class="fw-bold" style="color:#d70018;">@item.GiaGiam?.ToString("#,##0")₫</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        var target = new Date("@Model.ThoiGianKetThuc?.ToString("yyyy-MM-ddTHH:mm:ss")").getTime();
+        setInterval(function() {
+            var now = new Date().getTime();
+            var diff = target - now;
+            document.getElementById("h").innerHTML = Math.floor(diff / (1000 * 60 * 60));
+            document.getElementById("m").innerHTML = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("s").innerHTML = Math.floor((diff % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+}

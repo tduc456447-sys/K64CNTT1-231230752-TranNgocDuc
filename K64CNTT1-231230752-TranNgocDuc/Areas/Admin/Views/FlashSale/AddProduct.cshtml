@@ -1,0 +1,94 @@
+﻿@model IEnumerable<K64CNTT1_231230752_TranNgocDuc.Models.SanPham>
+@{
+    ViewData["Title"] = "Thêm sản phẩm vào Flash Sale";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid mt-3">
+    <h3 class="fw-bold text-uppercase">Thêm SP vào: <span class="text-danger">@ViewBag.SaleName</span></h3>
+    <div class="card shadow border-0 mb-3">
+        <div class="card-body py-3">
+            <form id="searchForm" class="row align-items-center g-3">
+                <input type="hidden" name="saleId" value="@ViewBag.SaleId" />
+
+                <div class="col-md-4 d-flex align-items-center">
+                    <label class="fw-bold me-2 text-nowrap">Tên sản phẩm:</label>
+                    <input type="text" name="searchTerm" class="form-control" placeholder="Nhập tên điện thoại...">
+                </div>
+
+                <div class="col-md-4 d-flex align-items-center">
+                    <label class="fw-bold me-2">Hãng:</label>
+                    <select name="hangId" class="form-select">
+                        <option value="">-- Tất cả hãng --</option>
+                        @foreach (var hang in ViewBag.Hangs)
+                        {
+                            <option value="@hang.Id">@hang.TenHang</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary bg-purple border-0">
+                        <i class="fa fa-search"></i> Tìm kiếm
+                    </button>
+                    <button type="reset" class="btn btn-secondary ms-2">
+                        <i class="fa fa-refresh"></i> Làm mới
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow border-0 mt-3">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Hình ảnh</th>
+                        <th>Tên điện thoại</th>
+                        <th>Giá hiện tại</th>
+                        <th>Giá Flash Sale</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td><img src="~/images/@p.HinhAnh" width="50" class="rounded"></td>
+                            <td class="fw-bold">@p.TenSp</td>
+                            <td>@p.GiaBan.ToString("N0")đ</td>
+                            <td style="width: 200px;">
+                                <input type="number" id="price-@p.Id" class="form-control form-control-sm" placeholder="Nhập giá sale...">
+                            </td>
+                            <td>
+                                <button onclick="saveToSale(@ViewBag.SaleId, @p.Id)" class="btn btn-sm btn-primary">
+                                    <i class="fa fa-plus"></i> Thêm vào đợt Sale
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function saveToSale(saleId, productId) {
+            var price = $('#price-' + productId).val();
+            if (!price || price <= 0) {
+                alert("Đức ơi, phải nhập giá sale lớn hơn 0 nhé!");
+                return;
+            }
+
+            $.post('/admin/flashsale/save-product', { saleId: saleId, productId: productId, salePrice: price }, function(res) {
+                if (res.success) {
+                    alert("Đã thêm sản phẩm thành công!");
+                    location.reload(); // Load lại để mất SP đã thêm khỏi danh sách
+                }
+            });
+        }
+    </script>
+}

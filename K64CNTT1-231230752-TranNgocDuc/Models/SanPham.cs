@@ -37,11 +37,19 @@ public partial class SanPham
 
     public DateTime? NgayTao { get; set; }
 
+    public bool? IsDeleted { get; set; }
+
     public virtual ICollection<AnhSanPham> AnhSanPhams { get; set; } = new List<AnhSanPham>();
 
+    public virtual ICollection<BinhLuan> BinhLuans { get; set; } = new List<BinhLuan>();
+
     public virtual ICollection<ChiTietDonHang> ChiTietDonHangs { get; set; } = new List<ChiTietDonHang>();
+
+    public virtual ICollection<FlashSaleSanPham> FlashSaleSanPhams { get; set; } = new List<FlashSaleSanPham>();
 
     public virtual ICollection<GioHang> GioHangs { get; set; } = new List<GioHang>();
 
     public virtual HangSanXuat? HangSanXuat { get; set; }
+
+    public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
 }

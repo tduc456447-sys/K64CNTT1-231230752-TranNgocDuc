@@ -1,0 +1,55 @@
+﻿@model K64CNTT1_231230752_TranNgocDuc.Models.BaoHanh
+@{
+    ViewData["Title"] = "Tạo mới Bảo hành";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0 p-4">
+        <h4 class="fw-bold mb-4 text-info text-uppercase">Thiết lập gói bảo hành mới</h4>
+        <form asp-action="Create" method="post">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Tên gói bảo hành</label>
+                    <input asp-for="TenGoi" class="form-control" placeholder="VD: Bảo hành Vàng" required />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Thời gian</label>
+                    <input asp-for="ThoiGian" class="form-control" placeholder="12 tháng" required />
+                </div>
+
+                @* DROPDOWN CHỌN ĐỊA CHỈ *@
+                <div class="col-md-12 mb-3">
+                    <label class="fw-bold text-danger">Địa điểm áp dụng bảo hành</label>
+                    <select asp-for="IdDiaChiBaoHanh" class="form-select border-danger" required>
+                        <option value="">-- Vui lòng chọn cửa hàng --</option>
+                        @if (ViewBag.ListDiaChi != null)
+                        {
+                            foreach (var dc in ViewBag.ListDiaChi)
+                            {
+                                <option value="@dc.Id">@dc.TenCuaHang (@dc.DiaChi)</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Đối tượng áp dụng</label>
+                    <input asp-for="DoiTuong" class="form-control" placeholder="Tất cả iPhone..." />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Ảnh minh họa (tên file)</label>
+                    <input asp-for="HinhAnh" class="form-control" />
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label class="fw-bold">Chi tiết chính sách</label>
+                    <textarea asp-for="MoTa" class="form-control" rows="4"></textarea>
+                </div>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-info text-white px-5 shadow">HOÀN TẤT</button>
+                <a asp-action="Index" class="btn btn-light border px-4 ms-2">QUAY LẠI</a>
+            </div>
+        </form>
+    </div>
+</div>

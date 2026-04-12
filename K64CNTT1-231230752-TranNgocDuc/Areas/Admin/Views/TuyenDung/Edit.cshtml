@@ -1,0 +1,74 @@
+﻿@model K64CNTT1_231230752_TranNgocDuc.Models.TuyenDung
+@{
+    ViewData["Title"] = "Chỉnh sửa Tuyển dụng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold text-uppercase text-warning">Cập nhật tin tuyển dụng</h4>
+            <span class="badge bg-info">ID: #@Model.Id</span>
+        </div>
+
+        <form asp-action="Edit" method="post">
+            @* CỰC KỲ QUAN TRỌNG: Phải có ID ẩn ở đây *@
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row">
+                <div class="col-md-8 mb-3">
+                    <label class="fw-bold text-dark">Tiêu đề bài đăng</label>
+                    <input asp-for="TieuDe" class="form-control border-warning" required />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold text-dark">Vị trí ứng tuyển</label>
+                    <input asp-for="ViTri" class="form-control border-warning" required />
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold text-dark">Mức lương</label>
+                    <input asp-for="MucLuong" class="form-control" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold text-dark">Địa điểm làm việc</label>
+                    <input asp-for="DiaDiem" class="form-control" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold text-dark">Hạn nộp hồ sơ</label>
+                    @* Định dạng kiểu date để hiện lịch chọn *@
+                    <input asp-for="HanNop" type="date" class="form-control" />
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label class="fw-bold text-dark">Mô tả tóm tắt</label>
+                    <textarea asp-for="MoTaNgan" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label class="fw-bold text-dark">Nội dung chi tiết</label>
+                    <textarea asp-for="NoiDung" class="form-control" rows="8"></textarea>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-dark">Trạng thái</label>
+                    <select asp-for="TrangThai" class="form-select border-warning">
+                        <option value="true">Đang tuyển dụng</option>
+                        <option value="false">Tạm dừng tuyển</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-dark">Ảnh minh họa (Tên file)</label>
+                    <input asp-for="HinhAnh" class="form-control" placeholder="vidu.jpg" />
+                </div>
+            </div>
+
+            <div class="mt-4 border-top pt-3">
+                <button type="submit" class="btn btn-warning px-5 text-white fw-bold shadow">
+                    <i class="fa fa-save"></i> LƯU THAY ĐỔI
+                </button>
+                <a asp-action="Index" class="btn btn-light border px-4 ms-2">QUAY LẠI</a>
+            </div>
+        </form>
+    </div>
+</div>

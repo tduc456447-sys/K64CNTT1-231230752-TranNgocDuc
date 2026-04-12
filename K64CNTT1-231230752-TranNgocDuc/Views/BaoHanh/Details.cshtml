@@ -1,0 +1,32 @@
+﻿@model K64CNTT1_231230752_TranNgocDuc.Models.BaoHanh
+@{
+    ViewData["Title"] = Model.TenGoi;
+    Layout = "~/Views/Shared/_MyLayout.cshtml";
+}
+
+<div class="container mt-5 mb-5" style="max-width: 800px;">
+    <div class="card shadow border-0 rounded-4 overflow-hidden">
+        <div class="bg-danger p-4 text-center text-white">
+            <h2 class="fw-bold mb-0">CHÍNH SÁCH BẢO HÀNH</h2>
+        </div>
+        <div class="card-body p-5">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold text-danger">@Model.TenGoi</h3>
+                <span class="badge bg-light text-danger fs-6 border border-danger">Thời hạn: @Model.ThoiGian</span>
+            </div>
+
+            <div class="bh-content mt-4" style="line-height: 1.8;">
+                <div class="alert alert-warning">
+                    <i class="fa fa-info-circle"></i> <b>Đối tượng:</b> @Model.DoiTuong
+                </div>
+                <div class="mt-4">
+                    @Html.Raw(Model.MoTa)
+                </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-top text-center">
+                <a asp-action="Index" class="btn btn-outline-secondary px-5 rounded-pill">Quay lại danh sách</a>
+            </div>
+        </div>
+    </div>
+</div>

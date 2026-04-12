@@ -1,8 +1,12 @@
 ﻿@model K64CNTT1_231230752_TranNgocDuc.Models.SanPham
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
 
 @{
     ViewData["Title"] = Model.TenSp;
     Layout = "~/Views/Shared/_MyLayout.cshtml";
+    // Lấy thông tin đăng nhập từ Session
+    var userSession = HttpContextAccessor.HttpContext.Session.GetString("TenDangNhap");
 }
 
 <style>
@@ -28,7 +32,6 @@
         padding: 10px;
     }
 
-   
     .col-info {
         flex: 1;
     }
@@ -71,11 +74,9 @@
             margin-right: 5px;
         }
 
-
     .btn-buy-now {
         display: block;
         width: 100%;
-        background: #fb6e2e;
         background: linear-gradient(to bottom, #fa9915, #f36e1e);
         color: white;
         text-align: center;
@@ -84,6 +85,7 @@
         border-radius: 5px;
         margin-top: 20px;
         cursor: pointer;
+        text-decoration: none;
     }
 
         .btn-buy-now strong {
@@ -95,7 +97,6 @@
             font-size: 13px;
         }
 
-    
     .col-specs {
         flex: 0 0 25%;
         font-size: 14px;
@@ -123,6 +124,41 @@
         width: 100px;
         flex-shrink: 0;
     }
+
+    /* CSS Bình luận */
+    .avatar-circle {
+        width: 45px;
+        height: 45px;
+        background-color: #d70018;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .animate-in {
+        animation: slideIn 0.4s ease-out;
+    }
+
+    @@keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .form-control:focus {
+        border-color: #d70018;
+        box-shadow: none;
+    }
 </style>
 
 <div class="container">
@@ -139,34 +175,27 @@
 
         <div class="col-info">
             <h1 class="product-title">@Model.TenSp</h1>
-
             <div class="price-section">
                 <span class="price-current">@Model.GiaBan.ToString("#,##0")₫</span>
                 @if (Model.GiaGoc > Model.GiaBan)
                 {
-                    <span style="text-decoration: line-through; color: #999; margin-left: 10px;">
-                        @Model.GiaGoc.ToString("#,##0")₫
-                    </span>
+                    <span style="text-decoration: line-through; color: #999; margin-left: 10px;">@Model.GiaGoc.ToString("#,##0")₫</span>
                 }
             </div>
 
             <div class="promo-box">
                 <div class="promo-header">KHUYẾN MÃI</div>
-                <div class="promo-item">
-                    <i class="fa fa-check-circle"></i> Cơ hội trúng <strong>61 xe Wave Alpha</strong> khi trả góp Home Credit
-                </div>
-                <div class="promo-item">
-                    <i class="fa fa-check-circle"></i> Giảm thêm 5% khi mua kèm phụ kiện
-                </div>
+                <div class="promo-item"><i class="fa fa-check-circle"></i> Trả góp Home Credit: Cơ hội trúng Wave Alpha</div>
+                <div class="promo-item"><i class="fa fa-check-circle"></i> Giảm thêm 5% khi mua kèm phụ kiện</div>
             </div>
 
             <div style="margin-top: 15px; font-size: 14px;">
-                <p><i class="fa fa-box"></i> Trong hộp có: Sạc, Tai nghe, Sách hướng dẫn, Cây lấy sim, Ốp lưng</p>
+                <p><i class="fa fa-box"></i> Fullbox: Sạc, Tai nghe, Ốp lưng, Cây lấy sim</p>
                 <p><i class="fa fa-medal"></i> Bảo hành chính hãng 12 tháng.</p>
-                <p><i class="fa fa-undo"></i> 1 đổi 1 trong 1 tháng nếu lỗi, đổi sản phẩm tại nhà trong 1 ngày.</p>
             </div>
 
-            <a asp-controller="Cart" asp-action="AddToCart" asp-route-sanPhamId="@Model.Id" class="btn-buy-now" style="text-decoration: none;">
+            @* Nút thêm giỏ hàng - Sẽ check login bên Controller hoặc chặn trực tiếp *@
+            <a asp-controller="Cart" asp-action="AddToCart" asp-route-sanPhamId="@Model.Id" class="btn-buy-now">
                 <strong><i class="fa fa-shopping-cart"></i> THÊM VÀO GIỎ HÀNG</strong>
                 <span>Giao trong 1 giờ hoặc nhận tại cửa hàng</span>
             </a>
@@ -176,15 +205,104 @@
             <div class="specs-header">Thông số kỹ thuật</div>
             <ul class="specs-list" style="padding: 0; margin: 0;">
                 <li><span>Màn hình:</span> <span>@Model.ManHinh</span></li>
-                <li><span>Hệ điều hành:</span> <span>@Model.Hdh</span></li>
-                <li><span>Camera sau:</span> <span>@Model.CameraSau</span></li>
-                <li><span>Camera trước:</span> <span>@Model.CameraTruoc</span></li>
+                <li><span>HĐH:</span> <span>@Model.Hdh</span></li>
                 <li><span>CPU:</span> <span>@Model.Cpu</span></li>
                 <li><span>RAM:</span> <span>@Model.Ram</span></li>
-                <li><span>Bộ nhớ trong:</span> <span>128 GB</span></li>
-                <li><span>Dung lượng pin:</span> <span>@Model.DungLuongPin</span></li>
+                <li><span>Pin:</span> <span>@Model.DungLuongPin</span></li>
             </ul>
         </div>
+    </div>
 
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-10">
+            <h4 class="fw-bold mb-4 border-bottom pb-2">KHÁCH HÀNG NHẬN XÉT</h4>
+
+            <div class="card border-0 shadow-sm p-4 mb-5 bg-white rounded-4 border-top border-4 border-danger">
+                @if (string.IsNullOrEmpty(userSession))
+                {
+                    <div class="text-center py-3">
+                        <p class="mb-2">Bạn cần đăng nhập để gửi bình luận về sản phẩm này.</p>
+                        <a href="/Access/Login" class="btn btn-outline-danger px-4 fw-bold">ĐĂNG NHẬP NGAY</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="fw-bold me-3">Đánh giá của bạn:</span>
+                        <div class="text-warning">
+                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                        </div>
+                    </div>
+                    <form id="commentForm">
+                        <input type="hidden" id="spId" value="@Model.Id" />
+                        @* Tên lấy tự động từ Session *@
+                        <input type="hidden" id="cName" value="@userSession" />
+                        <p class="small text-muted mb-2">Đang bình luận với tên: <b class="text-primary">@userSession</b></p>
+
+                        <div class="mb-3">
+                            <textarea id="cContent" class="form-control" rows="3" placeholder="Mời bạn chia sẻ cảm nhận về sản phẩm..." required></textarea>
+                        </div>
+                        <button type="button" onclick="sendComment()" class="btn btn-danger px-5 fw-bold rounded-pill shadow-sm">GỬI BÌNH LUẬN</button>
+                    </form>
+                }
+            </div>
+
+            <div id="commentList">
+                @if (ViewBag.BinhLuan != null)
+                {
+                    @foreach (var item in ViewBag.BinhLuan as List<BinhLuan>)
+                    {
+                        <div class="d-flex mb-4 pb-3 border-bottom animate-in">
+                            <div class="flex-shrink-0">
+                                <div class="avatar-circle">@item.HoTen.Substring(0, 1).ToUpper()</div>
+                            </div>
+                            <div class="ms-3 flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="fw-bold m-0">@item.HoTen</h6>
+                                    <small class="text-muted">@item.NgayBinhLuan?.ToString("dd/MM/yyyy HH:mm")</small>
+                                </div>
+                                <p class="text-dark mt-2 mb-0" style="line-height: 1.6;">@item.NoiDung</p>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
     </div>
 </div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    function sendComment() {
+        var id = $("#spId").val();
+        var name = $("#cName").val();
+        var content = $("#cContent").val();
+
+        if (content.trim() == "") {
+            alert("Vui lòng nhập nội dung bình luận!");
+            return;
+        }
+
+        $.post('/Home/PostComment', { SanPhamId: id, HoTen: name, NoiDung: content }, function (res) {
+            if (res.redirectToLogin) {
+                window.location.href = "/Access/Login";
+            } else if (res.success) {
+                var html = `
+                    <div class="d-flex mb-4 pb-3 border-bottom animate-in">
+                        <div class="flex-shrink-0">
+                            <div class="avatar-circle" style="background-color: #007bff;">${res.hoTen.charAt(0).toUpperCase()}</div>
+                        </div>
+                        <div class="ms-3 flex-grow-1">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="fw-bold m-0">${res.hoTen}</h6>
+                                <small class="text-muted">${res.ngay}</small>
+                            </div>
+                            <p class="text-dark mt-2 mb-0">${res.noiDung}</p>
+                        </div>
+                    </div>`;
+                $("#commentList").prepend(html);
+                $("#cContent").val("");
+            }
+        });
+    }
+</script>

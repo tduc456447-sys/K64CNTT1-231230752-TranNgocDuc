@@ -27,7 +27,21 @@ public partial class NguoiDung
 
     public int? Quyen { get; set; }
 
+    public string? MatKhauHash { get; set; }
+
+    public bool? IsDeleted { get; set; }
+
+    public bool? IsActive { get; set; }
+
+    public int? RoleId { get; set; }
+
+    public virtual ICollection<DiaChi> DiaChis { get; set; } = new List<DiaChi>();
+
     public virtual ICollection<DonHang> DonHangs { get; set; } = new List<DonHang>();
 
     public virtual ICollection<GioHang> GioHangs { get; set; } = new List<GioHang>();
+
+    public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
+
+    public virtual Role? Role { get; set; }
 }

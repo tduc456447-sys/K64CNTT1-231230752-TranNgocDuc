@@ -1,0 +1,156 @@
+﻿@model IEnumerable<K64CNTT1_231230752_TranNgocDuc.Models.Voucher>
+
+@if (Model != null && Model.Any())
+{
+    <div class="voucher-horizontal-container">
+        <div class="voucher-list">
+            @foreach (var item in Model)
+            {
+                <div class="voucher-ticket" onclick="copyVoucher('@item.MaVoucher')">
+                    <div class="ticket-left">
+                        <i class="fa fa-ticket"></i>
+                        <div class="discount-value">
+                            @if (item.LoaiGiam == true)
+                            {
+                                <span>@item.GiaTriGiam%</span>
+                            }
+                            else
+                            {
+                                <span>@((item.GiaTriGiam / 1000))K</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="ticket-right">
+                        <div class="voucher-code">@item.MaVoucher</div>
+                        <div class="voucher-desc text-truncate">@item.TenVoucher</div>
+                        <div class="voucher-exp">HSD: @item.NgayKetThuc?.ToString("dd/MM/yyyy")</div>
+                        <div class="copy-btn">Sao chép</div>
+                    </div>
+
+                    <div class="circle-top"></div>
+                    <div class="circle-bottom"></div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<style>
+    /* Container cuộn ngang */
+    .voucher-horizontal-container {
+        width: 100%;
+        overflow-x: auto;
+        padding: 10px 5px;
+        scrollbar-width: none; /* Ẩn scrollbar trên Firefox */
+    }
+
+        .voucher-horizontal-container::-webkit-scrollbar {
+            display: none; /* Ẩn scrollbar trên Chrome/Safari */
+        }
+
+    .voucher-list {
+        display: flex;
+        gap: 15px;
+        padding-bottom: 5px;
+    }
+
+    /* Thẻ Voucher hình vé */
+    .voucher-ticket {
+        display: flex;
+        min-width: 280px;
+        height: 100px;
+        background: #fff;
+        border: 1px solid #ffeeba;
+        border-radius: 8px;
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.2s;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+        .voucher-ticket:hover {
+            transform: translateY(-3px);
+        }
+
+    /* Phần bên trái (Màu vàng/Cam) */
+    .ticket-left {
+        width: 30%;
+        background: linear-gradient(135deg, #ff9d00, #ff4d00);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius: 8px 0 0 8px;
+        border-right: 2px dashed #fff;
+    }
+
+    .discount-value {
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    /* Phần bên phải (Nền trắng) */
+    .ticket-right {
+        width: 70%;
+        padding: 10px 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .voucher-code {
+        font-weight: bold;
+        color: #d0021b;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+    }
+
+    .voucher-desc {
+        font-size: 0.85rem;
+        color: #555;
+        margin: 2px 0;
+    }
+
+    .voucher-exp {
+        font-size: 0.75rem;
+        color: #888;
+    }
+
+    .copy-btn {
+        margin-top: 5px;
+        font-size: 0.75rem;
+        color: #007bff;
+        text-decoration: underline;
+        font-weight: bold;
+    }
+
+    .circle-top, .circle-bottom {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        background: #f4f4f4;
+        border-radius: 50%;
+        left: 30%;
+        margin-left: -8px;
+    }
+
+    .circle-top {
+        top: -8px;
+        border-bottom: 1px solid #ffeeba;
+    }
+
+    .circle-bottom {
+        bottom: -8px;
+        border-top: 1px solid #ffeeba;
+    }
+</style>
+
+<script>
+    function copyVoucher(code) {
+        navigator.clipboard.writeText(code).then(() => {
+            alert("Đã sao chép mã: " + code + ". Dùng ngay khi thanh toán nhé!");
+        });
+    }
+</script>

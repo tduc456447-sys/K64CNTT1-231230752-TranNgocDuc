@@ -29,29 +29,49 @@ namespace K64CNTT1_231230752_TranNgocDuc.Controllers
         {
             if (HttpContext.Session.GetString("UserName") == null)
             {
-                var u = _context.NguoiDungs
-                    .Where(x => x.TaiKhoan.Equals(user.TaiKhoan) &&
-                                x.MatKhau.Equals(user.MatKhau))
-                    .FirstOrDefault();
+                var u = _context.NguoiDungs.FirstOrDefault(x => x.TaiKhoan.Equals(user.TaiKhoan));
 
-                if (u != null)
+                if (u != null && BCrypt.Net.BCrypt.Verify(user.MatKhau, u.MatKhau))
                 {
                     HttpContext.Session.SetString("UserName", u.TaiKhoan.ToString());
                     HttpContext.Session.SetString("FullName", u.HoTen.ToString());
                     HttpContext.Session.SetInt32("Role", u.Quyen ?? 0);
-                    if (u.Quyen == 1)
-                    {
-                        return RedirectToAction("Index", "HomeAdmin", new { area = "Admin" });
-                    }
 
+                    if (u.Quyen == 1) return RedirectToAction("Index", "HomeAdmin", new { area = "Admin" });
                     return RedirectToAction("Index", "Home");
                 }
             }
-
-            ViewBag.Error = "Tài khoản hoặc mật khẩu không đúng!";
+            return View();
+        }
+        [HttpGet]
+        public IActionResult Register()
+        {
             return View();
         }
 
+        [HttpPost]
+        public IActionResult Register(NguoiDung user)
+        {
+            if (ModelState.IsValid)
+            {
+                var check = _context.NguoiDungs.FirstOrDefault(s => s.TaiKhoan == user.TaiKhoan);
+                if (check != null)
+                {
+                    ViewBag.Error = "Tên tài khoản đã tồn tại!";
+                    return View(user);
+                }
+                user.MatKhau = BCrypt.Net.BCrypt.HashPassword(user.MatKhau);
+                user.Quyen = 0;
+                user.TrangThai = true;
+                user.NgayTao = DateTime.Now;
+
+                _context.NguoiDungs.Add(user);
+                _context.SaveChanges();
+                TempData["Success"] = "Đăng ký thành công!";
+                return RedirectToAction("Login");
+            }
+            return View(user);
+        }
         public IActionResult Logout()
         {
             HttpContext.Session.Clear();

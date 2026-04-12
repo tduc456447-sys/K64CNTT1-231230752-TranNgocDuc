@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace K64CNTT1_231230752_TranNgocDuc.Models;
+
+public partial class Review
+{
+    public int Id { get; set; }
+
+    public int? NguoiDungId { get; set; }
+
+    public int? SanPhamId { get; set; }
+
+    public int? SoSao { get; set; }
+
+    public string? NoiDung { get; set; }
+
+    public DateTime? CreatedAt { get; set; }
+
+    public bool? IsDeleted { get; set; }
+
+    public virtual NguoiDung? NguoiDung { get; set; }
+
+    public virtual SanPham? SanPham { get; set; }
+}

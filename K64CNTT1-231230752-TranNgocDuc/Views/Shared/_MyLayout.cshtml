@@ -42,11 +42,9 @@
             </div>
             <ul class="top-nav-quicklink flexContain">
                 <li><a asp-controller="Home" asp-action="Index"><i class="fa fa-home"></i> Trang chủ</a></li>
-                <li><a href=""><i class="fa fa-newspaper-o"></i> Tin tức</a></li>
-                <li><a href=""><i class="fa fa-handshake-o"></i> Tuyển dụng</a></li>
-                <li><a href=""><i class="fa fa-info-circle"></i> Giới thiệu</a></li>
-                <li><a href=""><i class="fa fa-wrench"></i> Bảo hành</a></li>
-                <li><a href=""><i class="fa fa-phone"></i> Liên hệ</a></li>
+                <li><a asp-controller="TinTuc" asp-action="Index"><i class="fa fa-newspaper-o"></i> Tin tức</a></li>
+                <li><a asp-controller="TuyenDung" asp-action="Index"><i class="fa fa-handshake-o"></i> Tuyển dụng</a></li>
+                <li><a asp-controller="BaoHanh" asp-action="Index"><i class="fa fa-wrench"></i> Bảo hành</a></li>
             </ul>
         </section>
     </div>
@@ -60,47 +58,46 @@
             </a>
         </div>
         <div class="content">
-            <div class="search-header">
-                <form class="input-search" method="get" action="">
-                    <div class="autocomplete">
-                        <input id="search-box" name="search" autocomplete="off" type="text" placeholder="Nhập từ khóa tìm kiếm...">
-                        <button type="submit">
-                            <i class="fa fa-search"></i>
-                            Tìm kiếm
-                        </button>
-                    </div>
-                </form>
-                <div class="tags">
-                    <strong>Từ khóa: </strong>
-                    <a href="?search=Samsung">Samsung</a>
-                    <a href="?search=iPhone">iPhone</a>
-                    <a href="?search=Huawei">Huawei</a>
-                    <a href="?search=Oppo">Oppo</a>
-                    <a href="?search=Mobi">Mobi</a>
-                </div>
-            </div>
             <div class="tools-member">
                 <div class="member">
                     @{
-                        var userName = HttpContextAccessor.HttpContext.Session.GetString("FullName");
+                        var userName = HttpContextAccessor.HttpContext.Session.GetString("UserName");
+                        var userRole = HttpContextAccessor.HttpContext.Session.GetInt32("Role");
                     }
 
                     @if (userName != null)
                     {
-                        <a href="#">
-                            <i class="fa fa-user"></i>
-                            Xin chào, @userName
+                        <a href="#" style="font-weight:bold;">
+                            <i class="fa fa-user-circle"></i> Xin chào, @userName
                         </a>
-                        <div class="menuMember">
-                            <a href="#">Thông tin cá nhân</a>
-                            <a asp-controller="Access" asp-action="Logout">Đăng xuất</a>
+                        <div class="menuMember shadow">
+                            @if (userRole == 1)
+                            {
+                                @* Nếu là Admin (Role = 1) *@
+                                <a asp-area="Admin" asp-controller="HomeAdmin" asp-action="Index" style="color: #007bff !important;">
+                                    <i class="fa fa-dashboard"></i> QUẢN TRỊ HỆ THỐNG
+                                </a>
+                            }
+                            else
+                            {
+                                @* Nếu là Khách hàng bình thường (Role = 0) *@
+                                <a asp-controller="Profile" asp-action="Index">
+                                    <i class="fa fa-id-card-o"></i> Thông tin cá nhân
+                                </a>
+                                <a asp-controller="Profile" asp-action="Orders">
+                                    <i class="fa fa-list-alt"></i> Đơn hàng đã mua
+                                </a>
+                            }
+                            <hr style="margin: 5px 0;">
+                            <a asp-controller="Access" asp-action="Logout" style="color:red !important;">
+                                <i class="fa fa-sign-out"></i> Đăng xuất
+                            </a>
                         </div>
                     }
                     else
                     {
                         <a asp-controller="Access" asp-action="Login">
-                            <i class="fa fa-user"></i>
-                            Đăng nhập
+                            <i class="fa fa-user"></i> Đăng nhập
                         </a>
                     }
                 </div>
@@ -129,8 +126,6 @@
 
             <img src="~/../DienThoaiLayout/img/banners/blackFriday.gif" alt="" style="width: 100%;">
             <br>
-
-            @await Component.InvokeAsync("BrandMenu")
         }
 
         <div id="main-content-body">
@@ -188,7 +183,9 @@
                 loop: true,
                 smartSpeed: 450,
                 autoplay: true,
-                autoplayTimeout: 3500
+                autoplayTimeout: 3500,
+                nav: false,
+                dots: true
             });
         });
 

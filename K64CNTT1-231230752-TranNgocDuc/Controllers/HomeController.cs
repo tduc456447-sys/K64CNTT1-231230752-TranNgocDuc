@@ -7,74 +7,86 @@ namespace K64CNTT1_231230752_TranNgocDuc.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
         private readonly N04banDienThoaiContext _context;
 
-        public HomeController(ILogger<HomeController> logger, N04banDienThoaiContext context)
+        public HomeController(N04banDienThoaiContext context)
         {
-            _logger = logger;
             _context = context;
         }
-        public async Task<IActionResult> Index(int? page, string search, string company)
-        {
-            var products = _context.SanPhams.Include(s => s.HangSanXuat).AsQueryable();
 
-            if (!string.IsNullOrEmpty(search))
+        public async Task<IActionResult> Index(int? page, string search, string filter)
+        {
+            var sanPhams = _context.SanPhams.AsQueryable();
+            if (filter == "flashsale")
             {
-                products = products.Where(p => p.TenSp.Contains(search));
+                var now = DateTime.Now;
+                var flashSaleIds = await _context.FlashSaleSanPhams
+                    .Where(fs => fs.FlashSale.ThoiGianBatDau <= now && fs.FlashSale.ThoiGianKetThuc > now)
+                    .Select(fs => fs.SanPhamId).ToListAsync();
+                sanPhams = sanPhams.Where(p => flashSaleIds.Contains(p.Id));
             }
-            if (!string.IsNullOrEmpty(company))
-            {
-                products = products.Where(p => p.HangSanXuat.TenHang == company);
-            }
+            ViewBag.LatestNews = await _context.TinTucs
+                .Where(t => t.TrangThai == true)
+                .OrderByDescending(t => t.NgayDang)
+                .Take(3).ToListAsync();
+            ViewBag.SuggestedProducts = await _context.SanPhams.OrderBy(x => Guid.NewGuid()).Take(4).ToListAsync();
+
             int pageSize = 10;
             int pageNumber = page ?? 1;
-            int totalItems = await products.CountAsync();
-            int totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
-
-            var result = await products.Skip((pageNumber - 1) * pageSize)
-                                       .Take(pageSize)
-                                       .ToListAsync();
+            var result = await sanPhams.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
 
             ViewBag.CurrentPage = pageNumber;
-            ViewBag.TotalPages = totalPages;
-
-            ViewBag.Search = search;
-            ViewBag.Company = company;
+            ViewBag.TotalPages = (int)Math.Ceiling(await sanPhams.CountAsync() / (double)pageSize);
+            ViewBag.Filter = filter;
 
             return View(result);
         }
-
-
         public async Task<IActionResult> Details(int? id)
         {
-        if (id == null || _context.SanPhams == null)
-        {
-            return NotFound();
+            if (id == null) return NotFound();
+
+            var sanPham = await _context.SanPhams
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (sanPham == null) return NotFound();
+            ViewBag.BinhLuan = await _context.BinhLuans
+                .Where(b => b.SanPhamId == id && b.TrangThai == true)
+                .OrderByDescending(b => b.NgayBinhLuan)
+                .ToListAsync();
+
+            return View(sanPham);
         }
 
-        var sanPham = await _context.SanPhams
-            .Include(s => s.HangSanXuat)
-            .Include(s => s.AnhSanPhams)
-            .FirstOrDefaultAsync(m => m.Id == id);
-
-        if (sanPham == null)
+        [HttpPost]
+        public async Task<IActionResult> PostComment(int SanPhamId, string HoTen, string NoiDung)
         {
-            return NotFound();
-        }
+            var userName = HttpContext.Session.GetString("TenDangNhap");
 
-        return View(sanPham);
-    }
+            if (string.IsNullOrEmpty(userName))
+            {
+                return Json(new { success = false, redirectToLogin = true });
+            }
 
-    public IActionResult Privacy()
-        {
-            return View();
-        }
+            var comment = new BinhLuan
+            {
+                SanPhamId = SanPhamId,
+                HoTen = userName,
+                NoiDung = NoiDung,
+                NgayBinhLuan = DateTime.Now,
+                TrangThai = true,
+                Rating = 5
+            };
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            _context.BinhLuans.Add(comment);
+            await _context.SaveChangesAsync();
+
+            return Json(new
+            {
+                success = true,
+                hoTen = comment.HoTen,
+                noiDung = comment.NoiDung,
+                ngay = comment.NgayBinhLuan?.ToString("dd/MM/yyyy HH:mm")
+            });
         }
     }
 }

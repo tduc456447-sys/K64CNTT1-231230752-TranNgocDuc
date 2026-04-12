@@ -1,0 +1,40 @@
+﻿@model K64CNTT1_231230752_TranNgocDuc.Models.DonHang
+@{
+    ViewData["Title"] = "Cập nhật đơn hàng"; Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container mt-3" style="max-width: 600px;">
+    <h3>Cập nhật trạng thái đơn hàng #@Model.Id</h3>
+    <div class="card p-4 shadow">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label class="fw-bold">Người nhận:</label>
+                <input asp-for="NguoiNhan" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="fw-bold">Số điện thoại:</label>
+                <input asp-for="Sdtnhan" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="fw-bold">Địa chỉ:</label>
+                <input asp-for="DiaChiNhan" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-bold">Trạng thái đơn hàng:</label>
+                <select asp-for="TrangThai" class="form-select bg-light">
+                    <option value="0">0. Mới đặt (Chưa duyệt)</option>
+                    <option value="1">1. Đã duyệt (Chuẩn bị hàng)</option>
+                    <option value="2">2. Đang giao hàng</option>
+                    <option value="3">3. Hoàn thành (Đã nhận)</option>
+                    <option value="4">4. Đã hủy</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Cập nhật</button>
+            <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+        </form>
+    </div>
+</div>

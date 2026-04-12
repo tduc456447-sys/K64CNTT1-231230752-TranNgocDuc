@@ -21,7 +21,23 @@ public partial class DonHang
 
     public int? TrangThai { get; set; }
 
+    public string? TrangThaiText { get; set; }
+
+    public DateTime? UpdatedAt { get; set; }
+
+    public int? VoucherId { get; set; }
+
+    public decimal? SoTienGiam { get; set; }
+
+    public bool? IsDelete { get; set; }
+
     public virtual ICollection<ChiTietDonHang> ChiTietDonHangs { get; set; } = new List<ChiTietDonHang>();
 
+    public virtual ICollection<GiaoHang> GiaoHangs { get; set; } = new List<GiaoHang>();
+
     public virtual NguoiDung? NguoiDung { get; set; }
+
+    public virtual ICollection<ThanhToan> ThanhToans { get; set; } = new List<ThanhToan>();
+
+    public virtual Voucher? Voucher { get; set; }
 }

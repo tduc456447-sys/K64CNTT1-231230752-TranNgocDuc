@@ -1,85 +1,85 @@
 ﻿@model IEnumerable<K64CNTT1_231230752_TranNgocDuc.Models.SanPham>
-
 @{
     ViewData["Title"] = "Trang chủ";
     Layout = "~/Views/Shared/_MyLayout.cshtml";
 }
 
 <section>
-    <div class="contain-products" style="display:block">
+    @await Component.InvokeAsync("FlashSale")
 
-        <div class="filterName" style="margin: 20px 0;">
-            <h3 style="text-align: center; font-weight: bold; text-transform: uppercase;">Danh sách điện thoại</h3>
+    <div class="container mt-4">
+        <div class="bg-white p-3 border rounded shadow-sm">
+            <h5 class="text-danger fw-bold mb-3"><i class="fa fa-gift"></i> MÃ GIẢM GIÁ</h5>
+            @await Component.InvokeAsync("Voucher")
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <div class="companyMenu text-center py-3 border-top border-bottom">
+            @await Component.InvokeAsync("BrandMenu")
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <div class="filterName text-center mb-4">
+            <h3 class="fw-bold text-uppercase">@ViewBag.Search</h3>
+            <form asp-action="Index" method="get" class="d-inline-flex border rounded overflow-hidden">
+                <input type="text" name="search" value="@ViewBag.Search" class="border-0 p-2" style="width:300px; outline:none">
+                <button class="btn btn-warning rounded-0"><i class="fa fa-search"></i> Tìm</button>
+            </form>
         </div>
 
         <ul id="products" class="homeproduct group flexContain">
             @foreach (var item in Model)
             {
-                <li class="sanPham">
-                    <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id">
-
-                        <img src="../images/@item.HinhAnh" alt="@item.TenSp">
-
+                <li class="sanPham shadow-sm p-2">
+                    <a asp-action="Details" asp-route-id="@item.Id">
+                        <img src="~/images/@item.HinhAnh">
                         <h3>@item.TenSp</h3>
-
-                        <div class="price">
-                            <strong>@item.GiaBan.ToString("#,##0")₫</strong>
-                            @if (item.GiaGoc > item.GiaBan)
-                            {
-                                <span>@item.GiaGoc.ToString("#,##0")₫</span>
-                            }
-                        </div>
-
-                        @if (item.GiaGoc > item.GiaBan)
-                        {
-                            <label class="giamgia">
-                                <i class="fa fa-bolt"></i> Giảm @((item.GiaGoc - item.GiaBan).ToString("#,##0"))₫
-                            </label>
-                        }
-                        else
-                        {
-                            <label class="moiramat">
-                                Mới ra mắt
-                            </label>
-                        }
-
-                        <div class="tooltip">
-                            <a asp-controller="Cart" asp-action="AddToCart" asp-route-sanPhamId="@item.Id" class="themvaogio">
-                                <i class="fa fa-plus"></i>
-                                <span class="tooltiptext" style="font-size: 15px;">Thêm vào giỏ</span>
-                            </a>
-                        </div>
+                        <div class="price"><strong>@item.GiaBan.ToString("#,##0")₫</strong></div>
                     </a>
                 </li>
             }
         </ul>
-        <ul id="products" class="homeproduct group flexContain">
-        </ul>
 
-        <div class="pagination" style="text-align: center; margin-top: 20px;">
+        <div class="pagination mt-4 text-center">
             @if (ViewBag.TotalPages > 1)
             {
-                if (ViewBag.CurrentPage > 1)
-                {
-                    <a href="?page=@(ViewBag.CurrentPage - 1)">&laquo; Trước</a>
-                }
                 for (int i = 1; i <= ViewBag.TotalPages; i++)
                 {
-                    if (i == ViewBag.CurrentPage)
-                    {
-                        <a class="active" href="?page=@i">@i</a>
-                    }
-                    else
-                    {
-                        <a href="?page=@i">@i</a>
-                    }
-                }
-                if (ViewBag.CurrentPage < ViewBag.TotalPages)
-                {
-                    <a href="?page=@(ViewBag.CurrentPage + 1)">Sau &raquo;</a>
+                    <a asp-action="Index" asp-route-page="@i" asp-route-search="@ViewBag.Search" asp-route-filter="@ViewBag.Filter" class="btn btn-sm @(i == ViewBag.CurrentPage ? "btn-primary" : "btn-outline-primary")">@i</a>
                 }
             }
         </div>
-        <div class="pagination"></div>
+    </div>
+
+    <div class="container mt-5 mb-5 p-4 bg-light rounded shadow-sm">
+        <h4 class="fw-bold text-primary mb-4"><i class="fa fa-thumbs-up"></i> GỢI Ý HÔM NAY</h4>
+        <div class="row">
+            @if (ViewBag.SuggestedProducts != null)
+            {
+                @foreach (var sp in ViewBag.SuggestedProducts as List<SanPham>)
+                {
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 shadow-sm p-3 text-center h-100">
+                            <a href="/Home/Details/@sp.Id" class="text-decoration-none text-dark">
+                                <img src="~/images/@sp.HinhAnh" style="height:120px; object-fit:contain">
+                                <p class="mt-2 text-truncate">@sp.TenSp</p>
+                                <strong class="text-danger">@sp.GiaBan.ToString("#,##0")₫</strong>
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
     </div>
 </section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(".banner-slider").owlCarousel({ items: 1, loop: true, autoplay: true });
+            $(".flashsale-slider").owlCarousel({ items: 5, margin: 10, nav: true, responsive: { 0: { items: 2 }, 1000: { items: 5 } } });
+        });
+    </script>
+}

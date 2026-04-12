@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Đặt hàng thành công";
+    Layout = "~/Views/Shared/_MyLayout.cshtml";
+}
+
+<div class="container text-center" style="margin-top: 50px; min-height: 400px;">
+    <div class="card shadow-sm p-5" style="display: inline-block; max-width: 600px;">
+        <div style="font-size: 80px; color: #28a745;">
+            <i class="fa fa-check-circle"></i>
+        </div>
+        <h2 class="text-success mt-3">ĐẶT HÀNG THÀNH CÔNG!</h2>
+        <p class="lead mt-3">Cảm ơn bạn đã mua sắm tại Smartphone Store.</p>
+        <p class="text-muted">Đơn hàng của bạn đang được xử lý. Chúng tôi sẽ liên hệ sớm nhất để xác nhận.</p>
+
+        <div class="mt-4">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                <i class="fa fa-arrow-left"></i> Tiếp tục mua sắm
+            </a>
+        </div>
+    </div>
+</div>

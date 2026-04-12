@@ -1,0 +1,73 @@
+﻿@model K64CNTT1_231230752_TranNgocDuc.Models.BaoHanh
+@{
+    ViewData["Title"] = "Chỉnh sửa Bảo hành";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold text-uppercase text-info">Cập nhật gói bảo hành</h4>
+            <span class="badge bg-dark">ID: #@Model.Id</span>
+        </div>
+
+        <form asp-area="Admin" asp-controller="BaoHanh" asp-action="Edit" method="post">
+            @* QUAN TRỌNG: Cần có ID ẩn để Server biết đang sửa dòng nào *@
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Tên gói bảo hành</label>
+                    <input asp-for="TenGoi" class="form-control border-info" required />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Thời gian (VD: 12 tháng)</label>
+                    <input asp-for="ThoiGian" class="form-control border-info" required />
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label class="fw-bold text-danger">Địa điểm/Chi nhánh bảo hành</label>
+                    <select asp-for="IdDiaChiBaoHanh" class="form-select border-danger" required>
+                        <option value="">-- Chọn cửa hàng bảo hành --</option>
+                        @if (ViewBag.ListDiaChi != null)
+                        {
+                            foreach (var dc in ViewBag.ListDiaChi)
+                            {
+                                <option value="@dc.Id">@dc.TenCuaHang (@dc.DiaChi)</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Đối tượng áp dụng</label>
+                    <input asp-for="DoiTuong" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Tên file ảnh minh họa</label>
+                    <input asp-for="HinhAnh" class="form-control" placeholder="baohanh.png" />
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label class="fw-bold">Mô tả chi tiết chính sách</label>
+                    <textarea asp-for="MoTa" class="form-control" rows="5"></textarea>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Trạng thái áp dụng</label>
+                    <select asp-for="TrangThai" class="form-select">
+                        <option value="true">Đang kích hoạt</option>
+                        <option value="false">Tạm dừng</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-4 border-top pt-3">
+                <button type="submit" class="btn btn-info text-white px-5 shadow">
+                    <i class="fa fa-save"></i> LƯU THAY ĐỔI
+                </button>
+                <a asp-action="Index" class="btn btn-light border px-4 ms-2">QUAY LẠI</a>
+            </div>
+        </form>
+    </div>
+</div>

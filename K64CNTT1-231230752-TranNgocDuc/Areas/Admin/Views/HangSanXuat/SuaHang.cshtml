@@ -1,0 +1,25 @@
+﻿@model K64CNTT1_231230752_TranNgocDuc.Models.HangSanXuat
+@{
+    ViewData["Title"] = "Sửa Hãng"; Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h3>Cập nhật Hãng</h3>
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="SuaHang" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="HinhAnh" />
+
+            <div class="form-group mb-3">
+                <label>Tên Hãng</label>
+                <input asp-for="TenHang" class="form-control" required />
+            </div>
+            <div class="form-group mb-3">
+                <label>Logo hiện tại</label><br />
+                <img src="~/images/@Model.HinhAnh" width="100" class="border p-1" />
+                <input type="file" name="AnhDaiDien" class="form-control mt-2" />
+            </div>
+            <button type="submit" class="btn btn-warning">Cập nhật</button>
+            <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+        </form>
+    </div>
+</div>

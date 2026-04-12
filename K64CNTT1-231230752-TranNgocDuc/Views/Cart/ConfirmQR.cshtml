@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Thanh toán đơn hàng";
+    Layout = "~/Views/Shared/_MyLayout.cshtml";
+}
+
+<div class="container mt-5 mb-5 text-center" style="max-width: 480px;">
+    <div class="card border-0 shadow-lg p-4 rounded-4" style="background: #fff;">
+        <div class="mb-3 text-success fs-1"><i class="fa fa-qrcode"></i></div>
+        <h4 class="fw-bold text-uppercase">Thanh toán qua mã QR</h4>
+        <p class="text-muted small">Quý khách <b>@ViewBag.HoTen</b> vui lòng quét mã ngân hàng bên dưới để hoàn tất giao dịch.</p>
+
+        <div class="bg-light p-3 rounded-3 mb-4 border">
+            <img src="~/images/qr-cua-duc.png" class="img-fluid rounded shadow-sm" style="max-height: 300px;" alt="Mã QR Của Đức">
+            <div class="mt-3 py-2 px-3 bg-white rounded border border-danger">
+                <div class="small text-muted mb-1 text-uppercase">Số tiền cần chuyển khoản</div>
+                <h2 class="fw-bold text-danger m-0">@ViewBag.FinalTotal.ToString("#,##0")₫</h2>
+            </div>
+        </div>
+
+        <div class="small text-muted italic mb-4">
+            <i class="fa fa-info-circle"></i> Vui lòng giữ nguyên nội dung chuyển khoản để hệ thống xác nhận nhanh nhất.
+        </div>
+
+        <a asp-action="Success" class="btn btn-success w-100 py-3 fw-bold rounded-3 shadow">
+            TÔI ĐÃ CHUYỂN KHOẢN XONG
+        </a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-link text-decoration-none mt-3 text-muted small">Hủy giao dịch & Quay lại</a>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+﻿@model IEnumerable<K64CNTT1_231230752_TranNgocDuc.Models.TuyenDung>
+@{
+    ViewData["Title"] = "Quản lý Tuyển dụng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold text-uppercase">Danh sách Tuyển dụng</h3>
+        <a asp-action="Create" class="btn btn-primary"><i class="fa fa-plus"></i> Đăng tin mới</a>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>Vị trí</th>
+                        <th>Mức lương</th>
+                        <th>Địa điểm</th>
+                        <th>Hạn nộp</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@item.ViTri</td>
+                            <td class="text-danger fw-bold">@item.MucLuong</td>
+                            <td>@item.DiaDiem</td>
+                            <td class="text-center">@item.HanNop?.ToString("dd/MM/yyyy")</td>
+                            <td class="text-center">
+                                <span class="badge @(item.TrangThai == true ? "bg-success" : "bg-secondary")">
+                                    @(item.TrangThai == true ? "Đang tuyển" : "Dừng tuyển")
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning text-white"><i class="fa fa-edit"></i></a>
+                                <a asp-area="Admin" asp-controller="TuyenDung" asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" onclick="return confirm('Xóa tin tuyển dụng này?')"><i class="fa fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

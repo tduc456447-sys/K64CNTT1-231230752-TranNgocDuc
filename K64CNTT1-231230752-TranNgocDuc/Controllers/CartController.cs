@@ -12,89 +12,59 @@ namespace K64CNTT1_231230752_TranNgocDuc.Controllers
         {
             _context = context;
         }
-
-
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-
-            var userName = HttpContext.Session.GetString("UserName");
-            if (userName == null)
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("TenDangNhap")))
             {
                 return RedirectToAction("Login", "Access");
             }
 
-            var user = _context.NguoiDungs.FirstOrDefault(u => u.TaiKhoan == userName);
-
-            var cartItems = _context.GioHangs
-                .Include(g => g.SanPham) 
-                .Where(g => g.NguoiDungId == user.Id)
-                .ToList();
-
+            var cartItems = await _context.GioHangs
+                .Include(g => g.SanPham)
+                .ToListAsync();
             return View(cartItems);
         }
-
-        public IActionResult AddToCart(int sanPhamId, int quantity = 1)
-        {
-            var userName = HttpContext.Session.GetString("UserName");
-            if (userName == null) return RedirectToAction("Login", "Access");
-
-            var user = _context.NguoiDungs.FirstOrDefault(u => u.TaiKhoan == userName);
-            var product = _context.SanPhams.Find(sanPhamId);
-
-            if (product == null) return NotFound();
-            var cartItem = _context.GioHangs
-                .FirstOrDefault(c => c.NguoiDungId == user.Id && c.SanPhamId == sanPhamId);
-
-            if (cartItem != null)
-            {
-                cartItem.SoLuong += quantity;
-                _context.GioHangs.Update(cartItem);
-            }
-            else
-            {
-                var newItem = new GioHang
-                {
-                    NguoiDungId = user.Id,
-                    SanPhamId = sanPhamId,
-                    SoLuong = quantity,
-                    NgayThem = DateTime.Now
-                };
-                _context.GioHangs.Add(newItem);
-            }
-
-            _context.SaveChanges();
-            return RedirectToAction("Index");
-        }
-
-        public IActionResult RemoveFromCart(int id)
-        {
-            var cartItem = _context.GioHangs.Find(id);
-            if (cartItem != null)
-            {
-                _context.GioHangs.Remove(cartItem);
-                _context.SaveChanges();
-            }
-            return RedirectToAction("Index");
-        }
-
         [HttpPost]
-        public IActionResult UpdateQuantity(int id, int quantity)
+        public IActionResult ProcessCheckout(string HoTen, string Sdt, string DiaChi, decimal FinalTotal)
         {
-            var cartItem = _context.GioHangs.Find(id);
-            if (cartItem != null)
+            ViewBag.HoTen = HoTen;
+            ViewBag.Sdt = Sdt;
+            ViewBag.DiaChi = DiaChi;
+            ViewBag.FinalTotal = FinalTotal;
+
+            return View("ConfirmQR");
+        }
+        public async Task<IActionResult> Success()
+        {
+            var allItems = await _context.GioHangs.ToListAsync();
+            if (allItems.Any())
             {
-                if (quantity > 0)
-                {
-                    cartItem.SoLuong = quantity;
-                    _context.GioHangs.Update(cartItem);
-                }
-                else
-                {
-                    _context.GioHangs.Remove(cartItem);
-                }
-                _context.SaveChanges();
+                _context.GioHangs.RemoveRange(allItems);
+                await _context.SaveChangesAsync();
             }
-            return RedirectToAction("Index");
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> UpdateQuantity(int id, int quantity)
+        {
+            var item = await _context.GioHangs.FindAsync(id);
+            if (item != null && quantity > 0)
+            {
+                item.SoLuong = quantity;
+                await _context.SaveChangesAsync();
+            }
+            return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> RemoveFromCart(int id)
+        {
+            var item = await _context.GioHangs.FindAsync(id);
+            if (item != null)
+            {
+                _context.GioHangs.Remove(item);
+                await _context.SaveChangesAsync();
+            }
+            return RedirectToAction(nameof(Index));
         }
     }
 }

@@ -1,0 +1,62 @@
+﻿@model IEnumerable<K64CNTT1_231230752_TranNgocDuc.Models.BaoHanh>
+@{
+    ViewData["Title"] = "Danh sách Bảo hành";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold text-uppercase">Chính sách bảo hành</h3>
+        <a asp-action="Create" class="btn btn-info text-white shadow-sm"><i class="fa fa-plus"></i> Thêm gói mới</a>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>Tên gói</th>
+                        <th>Thời gian</th>
+                        <th>Địa chỉ cửa hàng</th>
+                        <th>Đối tượng</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@item.TenGoi</td>
+                            <td class="text-center">@item.ThoiGian</td>
+                            <td class="small">
+                                @if (item.IdDiaChiBaoHanhNavigation != null)
+                                {
+                                    <span class="text-primary fw-bold">@item.IdDiaChiBaoHanhNavigation.TenCuaHang</span>
+                            
+                                    <br />
+                                    <span class="text-muted">@item.IdDiaChiBaoHanhNavigation.DiaChi</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger small">Chưa gán địa chỉ</span>
+                                }
+                            </td>
+                            <td>@item.DoiTuong</td>
+                            <td class="text-center">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning text-white"><i class="fa fa-edit"></i></a>
+                                <a asp-area="Admin"
+                                   asp-controller="BaoHanh"
+                                   asp-action="Delete"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Bạn có chắc chắn muốn xóa gói bảo hành này không?')">
+                                    <i class="fa fa-trash"></i> Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
